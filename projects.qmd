@@ -1,0 +1,16 @@
+---
+title: "Projects"
+subtitle: "Team and course projects in optimization, simulation, and data analysis."
+listing:
+  contents: posts
+  sort: "date desc"
+  type: grid
+  grid-columns: 2
+  image-height: 220px
+  categories: false
+  sort-ui: false
+  filter-ui: false
+  fields: [image, date, title, description, categories]
+page-layout: full
+title-block-banner: true
+---

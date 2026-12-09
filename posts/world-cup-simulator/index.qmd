@@ -1,0 +1,92 @@
+---
+title: "World Cup Hosting Optimizer & Tournament Simulator"
+subtitle: "Computing 2 Team Final Project · Fall 2026"
+description: "A Java web app that picks optimal host stadiums with integer programming, forecasts the 48-team field with Monte Carlo simulation, and plays out the whole tournament with a Poisson match model and betting."
+author: "Ali Garst, Ally Thomas, and Brayden Lessner"
+date: "2026-12-07"
+categories: [Java, Optimization, Simulation, Vaadin]
+image: "pick-groups.jpg"
+---
+
+::: {.project-meta}
+**Course:** Computing 2 (INEG 22203), University of Arkansas, Fall 2026\
+**Team:** Ali Garst, Ally Thomas, Brayden Lessner\
+**Tools:** Java, Google OR-Tools (CP-SAT), Tablesaw, OpenCSV, Vaadin
+:::
+
+## Overview
+
+For our Computing 2 final project, my team built a web application that lets anyone design and play out their own FIFA World Cup. The user picks up to three host countries, and the app chooses the best set of stadiums, predicts which 48 teams would qualify, draws the groups, and simulates all 103 matches. Along the way, users can lock in a champion pick, bet points on results, and override any score they think the model got wrong. No soccer, math, or coding knowledge is needed to use it.
+
+![The Make Your Pick page: the 12 groups drawn from the user's hosts and qualified teams.](pick-groups.jpg){fig-alt="Screenshot of the Make Your Pick page showing groups A through F and a champion pick panel."}
+
+## How it works
+
+### 1. Choosing host stadiums (optimization)
+
+We modeled stadium selection as a **binary integer program** solved with Google OR-Tools' CP-SAT solver. Each candidate stadium gets a decision variable (1 if chosen, 0 if not), and the model **maximizes total seating capacity** subject to rules based on FIFA's hosting guidelines:
+
+- no more than 14 stadiums,
+- at least 2 stadiums with 80,000+ seats and at least 4 with 60,000+,
+- no two stadiums with overlapping coverage areas, using great-circle (Haversine) distance and a spacing radius scaled to the hosts' combined land area.
+
+![Setup, tab 1: pick the host countries and generate the optimal stadiums on the map.](setup-hosts.jpg){fig-alt="Screenshot of the host country and stadium selection screen with a map of stadiums."}
+
+### 2. Predicting the 48 teams (Monte Carlo simulation)
+
+To pick the field, we simulate the two-year qualifying cycle **2,000 times**. Hosts qualify automatically, and each team's rating is allowed to "drift" from run to run based on how much ratings have historically changed since 1990. A team's qualification chance is the share of runs in which it qualified. Users can take the model's most probable 48, or pick their own teams (within each confederation's limit) and let the model fill the rest. Every team shows its chance of really qualifying.
+
+![Setup, tab 2: the model's most probable 48, with each team's stats and qualification chance.](setup-teams.jpg){fig-alt="Screenshot of the qualified teams screen with a team table and Spain's stats card."}
+
+### 3. Predicting matches (Poisson regression)
+
+Each team's attack and defense ratings are updated match by match, using Winters' method, across every international game played since 1872. A **Poisson regression** model then predicts each team's expected goals:
+
+> expected goals = era effect × stage effect × home advantage (hosts only, about ×1.41) × attack × opponent's defense
+
+Those expected goals become a probability for every possible scoreline. Knockout ties go to extra time (one-third of a match of expected goals) and then a 50/50 penalty shootout.
+
+### 4. Simulating the tournament
+
+The app follows the 2026 format: 12 groups of 4 with hosts placed in Groups A–C and the remaining teams seeded into four pots by rating. The top two in each group plus the eight best third-place teams reach the Round of 32, followed by single-elimination knockouts. Results are drawn randomly from the model's odds, so favorites usually win but upsets do happen.
+
+::: {layout-ncol=2}
+![Watch plan: choose which matches to watch live.](simulate-watch-plan.jpg){fig-alt="Screenshot of the watch plan tab."}
+
+![Bracket: play the knockout rounds match by match or a round at a time.](simulate-bracket.jpg){fig-alt="Screenshot of the knockout bracket tab."}
+:::
+
+![Live match view with the model's pre-match odds, most likely scores, and win probability as the game plays out.](simulate-live-match.jpg){fig-alt="Screenshot of a live Spain vs England match with win probability chart and scoreline grid."}
+
+### 5. Betting and overrides
+
+Every user starts with 1,000 points and can bet on match winners, exact scores, group winners, or the champion. Odds are 1 ÷ probability, so a team with a 25% chance pays 4×. Match odds come from the Poisson model, and group and champion odds come from simulating the rest of the tournament. If the model gets a game "wrong," the user can type in their own score and the tournament replays from that point; any bets on an edited match are refunded so no one can cheat.
+
+::: {layout-ncol=2}
+![Placing a bet before the tournament starts.](pick-bets.jpg){fig-alt="Screenshot of the place-a-bet panel."}
+
+![Bets settle automatically as matches are played.](simulate-your-bets.jpg){fig-alt="Screenshot of the Your Bets tab."}
+:::
+
+## Design trade-offs
+
+- **Great-circle distance** instead of an ellipsoidal model: much simpler to compute, and only slightly less accurate.
+- **Poisson regression** instead of a random forest: easier to explain and interpret, though it took more time to build ourselves.
+- **Random results** instead of always taking the most likely score: upsets make the betting meaningful, at the cost of the same 48 teams not always producing the same champion.
+- **2,000 simulation runs:** fast enough for an interactive app, with slightly less precise percentages.
+
+## My role
+
+I built three core pieces of the project's back end:
+
+- **Stadium data pipeline (`Stadium` class).** This class builds the countries and stadiums that feed the host optimizer. It loads stadiums worldwide with Tablesaw, filters out venues under 40,000 seats and confederations FIFA wouldn't allow to host, keeps only the largest stadium in each city, and joins in latitude, longitude, region, capital, and population from a world-cities dataset (normalizing accented city and country names so they match). It also groups stadiums by country and computes the great-circle (Haversine) distances the optimizer uses to keep stadiums from overlapping.
+- **Team qualification model.** A Monte Carlo simulation that plays each confederation's qualifying campaign game by game, 2,000 times, using each confederation's real format, direct slots, and intercontinental playoffs. It estimates rating "drift" from historical data so teams can improve or decline during the two-year cycle.
+- **Match prediction model.** A model that combines Poisson regression (era, home-advantage, and stage effects) with Winters' method attack and defense ratings that update after every international match since 1872. It produces the expected goals and scoreline probabilities behind every prediction, simulation, and betting odd in the app.
+
+## Data sources
+
+- International Football Results from 1872 to 2026 and shootouts (Mart Jürisoo, Kaggle)
+- Football Data from Transfermarkt: national teams and players (David Cariboo, Kaggle)
+- Global Country Information Dataset 2023 (Nidula Elgiriyewithana, Kaggle)
+- World Cities Datasets (Kaggle)
+- Football Stadiums (Kaggle)

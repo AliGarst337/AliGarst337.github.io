@@ -1,0 +1,77 @@
+---
+title: "Ali Garst"
+subtitle: "Industrial Engineering & Operations Analytics · University of Arkansas"
+image: images/headshot.jpg
+image-alt: "Headshot of Ali Garst"
+about:
+  template: trestles
+  image-shape: round
+  image-width: 15em
+  links:
+    - icon: linkedin
+      text: LinkedIn
+      href: https://www.linkedin.com/in/ali-garst-4b4b233a7/
+    - icon: github
+      text: GitHub
+      href: https://github.com/AliGarst337
+    - icon: envelope
+      text: Email
+      href: mailto:alig@uark.edu
+    - icon: file-earmark-person
+      text: Resume
+      href: resume.qmd
+---
+
+I'm an Industrial Engineering and Operations Analytics student at the University of Arkansas and a teaching assistant for Computing Methods for Industrial Engineers. I like building tools that turn messy data into clear decisions, from optimization models and simulations to the interfaces people actually use.
+
+## Education
+
+::: {.cv-item}
+**University of Arkansas** · Fayetteville, AR [Expected May 2028]{.cv-date}
+
+B.S. in Industrial Engineering and Operations Analytics · GPA 3.67
+
+Study Abroad: Engineering Economic Analysis, UA Rome Center, Italy [Summer 2026]{.cv-date}
+:::
+
+## Experience
+
+::: {.cv-item}
+**Teaching Assistant, Computing Methods for Industrial Engineers** [Aug 2026 – Present]{.cv-date}
+
+University of Arkansas · Fayetteville, AR
+:::
+
+::: {.cv-item}
+**Freelance Software Developer** [Jun 2025 – Present]{.cv-date}
+
+Self-employed · Dallas, TX
+:::
+
+::: {.cv-item}
+**Florist (Seasonal)** [May 2024 – Present]{.cv-date}
+
+The Trent Shop · Dallas, TX
+:::
+
+## Leadership
+
+::: {.cv-item}
+**Team Lead, Holistic AI Health Wearable**, Honors Innovation Experience [Aug 2025 – May 2026]{.cv-date}
+
+University of Arkansas · Fayetteville, AR
+:::
+
+::: {.cv-item}
+**Assistant Banner Director, Delta Gamma** [Nov 2025 – Present]{.cv-date}
+
+University of Arkansas · Fayetteville, AR
+:::
+
+## Skills
+
+**Programming:** Java, Python, R, C++, JavaScript, HTML  
+**Software & design:** Excel, PowerPoint, Adobe InDesign, Illustrator, Photoshop, Lightroom  
+**Languages:** Spanish (Seal of Biliteracy)
+
+[See my projects →](projects.qmd){.btn .btn-primary .me-2} [View my resume](resume.qmd){.btn .btn-outline-primary}

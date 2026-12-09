@@ -1,0 +1,65 @@
+---
+title: "Teen Phone Addiction: Data Visualization Team Project"
+subtitle: "INEG 21003 · Spring 2026"
+description: "Analyzing how teens' screen time relates to grades, anxiety, sleep, and depression using Excel pivot tables, four chart types, and assertion-evidence slides."
+author: "Ali Garst, Bridger Hastings, Ella Horn, and Michael Schultz"
+date: "2026-04-04"
+categories: [Excel, Data Visualization, PowerPoint]
+image: "cover-photo.jpg"
+---
+
+::: {.project-meta}
+**Course:** INEG 21003, University of Arkansas, Spring 2026\
+**Team:** Ali Garst, Bridger Hastings, Ella Horn, Michael Schultz\
+**Tools:** Excel (pivot tables, charts), PowerPoint
+:::
+
+## Overview
+
+During the Spring 2026 semester, I completed a data visualization project for INEG 21003 with Bridger Hastings, Ella Horn, and Michael Schultz. We analyzed the "Teen Phone Addiction" dataset from Kaggle to explore how screen-time behaviors relate to academic and mental-health outcomes. After choosing the topic based on shared interest, we cleaned and formatted the dataset in Excel and developed four questions, each using different variables and a different required chart type. For each question we performed the analysis in Excel, designed assertion-evidence slides summarizing our findings, and built e-portfolio pages describing our dataset, methods, visuals, and results.
+
+## The data
+
+The dataset, "Teen Smartphone Usage and Addiction Impact Dataset" by Sumedh Patil, is simulated and contains more than 3,000 records.
+
+[View the dataset on Kaggle](https://www.kaggle.com/datasets/your-dataset-link){.btn .btn-outline-primary .btn-sm}
+
+::: {layout-ncol=2}
+![](excel-image-1.jpg){fig-alt="Excel screenshot of the raw teen phone addiction dataset."}
+
+![](excel-image-2.jpg){fig-alt="Excel screenshot of additional columns from the dataset."}
+:::
+
+We used the data to build four charts: a time-series plot using school grade as the time variable to see whether more screen time predicts lower GPAs across age groups, a scatter plot of daily usage against anxiety, a bar chart of addiction level against average sleep, and a histogram of depression levels.
+
+## 1. Does screen time predict lower grades? (Time-series plot)
+
+![](slide-1.jpg){fig-alt="Time-series slide showing GPA by screen-time range across education levels."}
+
+Excessive screen time in youth is associated with reduced cognitive ability, so we wondered whether today's students, with so much access to screens, would show it in their grades. Our question: *Does an increase in screen time predict declines in grades, and does this relationship vary across age groups?* We created two new columns that grouped the data into ranges of hours (0–2, 2–4, and so on) and education levels (junior high, freshman, sophomore, etc.), then built a pivot table relating screen time to GPA and turned it into a time-series plot.
+
+**Finding:** screen time does not appear to predict a decline in GPA at any education level.
+
+## 2. Does phone usage affect anxiety? (Scatter plot)
+
+![](slide-2.jpg){fig-alt="Scatter plot slide of daily phone usage versus anxiety level."}
+
+Anxiety is a common issue among students, especially with the rise of mental-health awareness over the past five years, so I wanted to see whether more phone use is linked to higher self-reported anxiety. We copied each student's average daily phone usage (hours) and anxiety level (1–10) to a new sheet, confirmed both were numeric, and created a scatter plot with phone usage, the independent variable, on the x-axis. We removed unnecessary gridlines and titles and chose marker styles and colors that made the pattern easier to read.
+
+**Finding:** the points are spread across the chart with no clear upward or downward trend, so there is no strong or consistent relationship between phone usage and anxiety in this sample.
+
+## 3. Does phone addiction cost sleep? (Bar chart)
+
+![](slide-3.jpg){fig-alt="Bar chart slide of average hours of sleep by phone addiction level."}
+
+Our generation grew up with nearly limitless access to screens, which has been shown to affect brain development, and sleep is essential to a developing mind. We used a pivot table to group addiction scores into integer ranges (3–4, 4–5, etc.) and calculated the average hours of sleep for each group, then charted the result.
+
+**Finding:** higher phone-addiction levels are associated with fewer hours of sleep, a clear negative relationship.
+
+## 4. How is depression distributed? (Histogram)
+
+![](slide-4.jpg){fig-alt="Histogram slide of self-reported depression levels among students ages 13 to 19."}
+
+Since COVID, screen time and depression rates have both risen across our generation, so it seemed logical that they might be related. Having struggled with my own mental health, and having lost my best friend to it, this question matters deeply to me. Because depression level is a single measurement, a histogram was the natural choice. We copied the depression data (1–10 per student) to a new sheet, inserted a histogram, removed gridlines, borders, and titles, and set the bin width to 1 so each bar represents one of the ten possible answers. We added axis labels in PowerPoint: *Number of Students Ages 13–19* and *Self-Reported Depression Level*.
+
+**Finding:** the distribution is roughly even across levels, suggesting little to no relationship between screen time and depression in this dataset.

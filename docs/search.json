@@ -1,0 +1,142 @@
+[
+  {
+    "objectID": "index.html",
+    "href": "index.html",
+    "title": "Ali Garst",
+    "section": "",
+    "text": "I’m an Industrial Engineering and Operations Analytics student at the University of Arkansas and a teaching assistant for Computing Methods for Industrial Engineers. I like building tools that turn messy data into clear decisions, from optimization models and simulations to the interfaces people actually use."
+  },
+  {
+    "objectID": "index.html#education",
+    "href": "index.html#education",
+    "title": "Ali Garst",
+    "section": "Education",
+    "text": "Education\n\nUniversity of Arkansas · Fayetteville, AR Expected May 2028\nB.S. in Industrial Engineering and Operations Analytics · GPA 3.67\nStudy Abroad: Engineering Economic Analysis, UA Rome Center, Italy Summer 2026"
+  },
+  {
+    "objectID": "index.html#experience",
+    "href": "index.html#experience",
+    "title": "Ali Garst",
+    "section": "Experience",
+    "text": "Experience\n\nTeaching Assistant, Computing Methods for Industrial Engineers Aug 2026 – Present\nUniversity of Arkansas · Fayetteville, AR\n\n\nFreelance Software Developer Jun 2025 – Present\nSelf-employed · Dallas, TX\n\n\nFlorist (Seasonal) May 2024 – Present\nThe Trent Shop · Dallas, TX"
+  },
+  {
+    "objectID": "index.html#leadership",
+    "href": "index.html#leadership",
+    "title": "Ali Garst",
+    "section": "Leadership",
+    "text": "Leadership\n\nTeam Lead, Holistic AI Health Wearable, Honors Innovation Experience Aug 2025 – May 2026\nUniversity of Arkansas · Fayetteville, AR\n\n\nAssistant Banner Director, Delta Gamma Nov 2025 – Present\nUniversity of Arkansas · Fayetteville, AR"
+  },
+  {
+    "objectID": "index.html#skills",
+    "href": "index.html#skills",
+    "title": "Ali Garst",
+    "section": "Skills",
+    "text": "Skills\nProgramming: Java, Python, R, C++, JavaScript, HTML\nSoftware & design: Excel, PowerPoint, Adobe InDesign, Illustrator, Photoshop, Lightroom\nLanguages: Spanish (Seal of Biliteracy)\nSee my projects → View my resume"
+  },
+  {
+    "objectID": "posts/world-cup-simulator/index.html",
+    "href": "posts/world-cup-simulator/index.html",
+    "title": "World Cup Hosting Optimizer & Tournament Simulator",
+    "section": "",
+    "text": "Course: Computing 2 (INEG 22203), University of Arkansas, Fall 2026\nTeam: Ali Garst, Ally Thomas, Brayden Lessner\nTools: Java, Google OR-Tools (CP-SAT), Tablesaw, OpenCSV, Vaadin"
+  },
+  {
+    "objectID": "posts/world-cup-simulator/index.html#overview",
+    "href": "posts/world-cup-simulator/index.html#overview",
+    "title": "World Cup Hosting Optimizer & Tournament Simulator",
+    "section": "Overview",
+    "text": "Overview\nFor our Computing 2 final project, my team built a web application that lets anyone design and play out their own FIFA World Cup. The user picks up to three host countries, and the app chooses the best set of stadiums, predicts which 48 teams would qualify, draws the groups, and simulates all 103 matches. Along the way, users can lock in a champion pick, bet points on results, and override any score they think the model got wrong. No soccer, math, or coding knowledge is needed to use it.\n\n\n\nThe Make Your Pick page: the 12 groups drawn from the user’s hosts and qualified teams."
+  },
+  {
+    "objectID": "posts/world-cup-simulator/index.html#how-it-works",
+    "href": "posts/world-cup-simulator/index.html#how-it-works",
+    "title": "World Cup Hosting Optimizer & Tournament Simulator",
+    "section": "How it works",
+    "text": "How it works\n\n1. Choosing host stadiums (optimization)\nWe modeled stadium selection as a binary integer program solved with Google OR-Tools’ CP-SAT solver. Each candidate stadium gets a decision variable (1 if chosen, 0 if not), and the model maximizes total seating capacity subject to rules based on FIFA’s hosting guidelines:\n\nno more than 14 stadiums,\nat least 2 stadiums with 80,000+ seats and at least 4 with 60,000+,\nno two stadiums with overlapping coverage areas, using great-circle (Haversine) distance and a spacing radius scaled to the hosts’ combined land area.\n\n\n\n\nSetup, tab 1: pick the host countries and generate the optimal stadiums on the map.\n\n\n\n\n2. Predicting the 48 teams (Monte Carlo simulation)\nTo pick the field, we simulate the two-year qualifying cycle 2,000 times. Hosts qualify automatically, and each team’s rating is allowed to “drift” from run to run based on how much ratings have historically changed since 1990. A team’s qualification chance is the share of runs in which it qualified. Users can take the model’s most probable 48, or pick their own teams (within each confederation’s limit) and let the model fill the rest. Every team shows its chance of really qualifying.\n\n\n\nSetup, tab 2: the model’s most probable 48, with each team’s stats and qualification chance.\n\n\n\n\n3. Predicting matches (Poisson regression)\nEach team’s attack and defense ratings are updated match by match, using Winters’ method, across every international game played since 1872. A Poisson regression model then predicts each team’s expected goals:\n\nexpected goals = era effect × stage effect × home advantage (hosts only, about ×1.41) × attack × opponent’s defense\n\nThose expected goals become a probability for every possible scoreline. Knockout ties go to extra time (one-third of a match of expected goals) and then a 50/50 penalty shootout.\n\n\n4. Simulating the tournament\nThe app follows the 2026 format: 12 groups of 4 with hosts placed in Groups A–C and the remaining teams seeded into four pots by rating. The top two in each group plus the eight best third-place teams reach the Round of 32, followed by single-elimination knockouts. Results are drawn randomly from the model’s odds, so favorites usually win but upsets do happen.\n\n\n\n\n\n\n\n\n\nWatch plan: choose which matches to watch live.\n\n\n\n\n\n\n\nBracket: play the knockout rounds match by match or a round at a time.\n\n\n\n\n\n\n\n\nLive match view with the model’s pre-match odds, most likely scores, and win probability as the game plays out.\n\n\n\n\n5. Betting and overrides\nEvery user starts with 1,000 points and can bet on match winners, exact scores, group winners, or the champion. Odds are 1 ÷ probability, so a team with a 25% chance pays 4×. Match odds come from the Poisson model, and group and champion odds come from simulating the rest of the tournament. If the model gets a game “wrong,” the user can type in their own score and the tournament replays from that point; any bets on an edited match are refunded so no one can cheat.\n\n\n\n\n\n\n\n\n\nPlacing a bet before the tournament starts.\n\n\n\n\n\n\n\nBets settle automatically as matches are played."
+  },
+  {
+    "objectID": "posts/world-cup-simulator/index.html#design-trade-offs",
+    "href": "posts/world-cup-simulator/index.html#design-trade-offs",
+    "title": "World Cup Hosting Optimizer & Tournament Simulator",
+    "section": "Design trade-offs",
+    "text": "Design trade-offs\n\nGreat-circle distance instead of an ellipsoidal model: much simpler to compute, and only slightly less accurate.\nPoisson regression instead of a random forest: easier to explain and interpret, though it took more time to build ourselves.\nRandom results instead of always taking the most likely score: upsets make the betting meaningful, at the cost of the same 48 teams not always producing the same champion.\n2,000 simulation runs: fast enough for an interactive app, with slightly less precise percentages."
+  },
+  {
+    "objectID": "posts/world-cup-simulator/index.html#my-role",
+    "href": "posts/world-cup-simulator/index.html#my-role",
+    "title": "World Cup Hosting Optimizer & Tournament Simulator",
+    "section": "My role",
+    "text": "My role\nI built three core pieces of the project’s back end:\n\nStadium data pipeline (Stadium class). This class builds the countries and stadiums that feed the host optimizer. It loads stadiums worldwide with Tablesaw, filters out venues under 40,000 seats and confederations FIFA wouldn’t allow to host, keeps only the largest stadium in each city, and joins in latitude, longitude, region, capital, and population from a world-cities dataset (normalizing accented city and country names so they match). It also groups stadiums by country and computes the great-circle (Haversine) distances the optimizer uses to keep stadiums from overlapping.\nTeam qualification model. A Monte Carlo simulation that plays each confederation’s qualifying campaign game by game, 2,000 times, using each confederation’s real format, direct slots, and intercontinental playoffs. It estimates rating “drift” from historical data so teams can improve or decline during the two-year cycle.\nMatch prediction model. A model that combines Poisson regression (era, home-advantage, and stage effects) with Winters’ method attack and defense ratings that update after every international match since 1872. It produces the expected goals and scoreline probabilities behind every prediction, simulation, and betting odd in the app."
+  },
+  {
+    "objectID": "posts/world-cup-simulator/index.html#data-sources",
+    "href": "posts/world-cup-simulator/index.html#data-sources",
+    "title": "World Cup Hosting Optimizer & Tournament Simulator",
+    "section": "Data sources",
+    "text": "Data sources\n\nInternational Football Results from 1872 to 2026 and shootouts (Mart Jürisoo, Kaggle)\nFootball Data from Transfermarkt: national teams and players (David Cariboo, Kaggle)\nGlobal Country Information Dataset 2023 (Nidula Elgiriyewithana, Kaggle)\nWorld Cities Datasets (Kaggle)\nFootball Stadiums (Kaggle)"
+  },
+  {
+    "objectID": "projects.html",
+    "href": "projects.html",
+    "title": "Projects",
+    "section": "",
+    "text": "World Cup Hosting Optimizer & Tournament Simulator\n\n\n\nJava\n\n\nOptimization\n\n\nSimulation\n\n\nVaadin\n\n\n\nA Java web app that picks optimal host stadiums with integer programming, forecasts the 48-team field with Monte Carlo simulation, and plays out the whole tournament with a…\n\n\n\nDec 7, 2026\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nTeen Phone Addiction: Data Visualization Team Project\n\n\n\nExcel\n\n\nData Visualization\n\n\nPowerPoint\n\n\n\nAnalyzing how teens’ screen time relates to grades, anxiety, sleep, and depression using Excel pivot tables, four chart types, and assertion-evidence slides.\n\n\n\nApr 4, 2026\n\n\n\n\n\n\n\n\nNo matching items"
+  },
+  {
+    "objectID": "posts/data-visualization/index.html",
+    "href": "posts/data-visualization/index.html",
+    "title": "Teen Phone Addiction: Data Visualization Team Project",
+    "section": "",
+    "text": "Course: INEG 21003, University of Arkansas, Spring 2026\nTeam: Ali Garst, Bridger Hastings, Ella Horn, Michael Schultz\nTools: Excel (pivot tables, charts), PowerPoint"
+  },
+  {
+    "objectID": "posts/data-visualization/index.html#overview",
+    "href": "posts/data-visualization/index.html#overview",
+    "title": "Teen Phone Addiction: Data Visualization Team Project",
+    "section": "Overview",
+    "text": "Overview\nDuring the Spring 2026 semester, I completed a data visualization project for INEG 21003 with Bridger Hastings, Ella Horn, and Michael Schultz. We analyzed the “Teen Phone Addiction” dataset from Kaggle to explore how screen-time behaviors relate to academic and mental-health outcomes. After choosing the topic based on shared interest, we cleaned and formatted the dataset in Excel and developed four questions, each using different variables and a different required chart type. For each question we performed the analysis in Excel, designed assertion-evidence slides summarizing our findings, and built e-portfolio pages describing our dataset, methods, visuals, and results."
+  },
+  {
+    "objectID": "posts/data-visualization/index.html#the-data",
+    "href": "posts/data-visualization/index.html#the-data",
+    "title": "Teen Phone Addiction: Data Visualization Team Project",
+    "section": "The data",
+    "text": "The data\nThe dataset, “Teen Smartphone Usage and Addiction Impact Dataset” by Sumedh Patil, is simulated and contains more than 3,000 records.\nView the dataset on Kaggle\n\n\n\n\n\n\n\n\n\n\n\n\n\nWe used the data to build four charts: a time-series plot using school grade as the time variable to see whether more screen time predicts lower GPAs across age groups, a scatter plot of daily usage against anxiety, a bar chart of addiction level against average sleep, and a histogram of depression levels."
+  },
+  {
+    "objectID": "posts/data-visualization/index.html#does-screen-time-predict-lower-grades-time-series-plot",
+    "href": "posts/data-visualization/index.html#does-screen-time-predict-lower-grades-time-series-plot",
+    "title": "Teen Phone Addiction: Data Visualization Team Project",
+    "section": "1. Does screen time predict lower grades? (Time-series plot)",
+    "text": "1. Does screen time predict lower grades? (Time-series plot)\n\nExcessive screen time in youth is associated with reduced cognitive ability, so we wondered whether today’s students, with so much access to screens, would show it in their grades. Our question: Does an increase in screen time predict declines in grades, and does this relationship vary across age groups? We created two new columns that grouped the data into ranges of hours (0–2, 2–4, and so on) and education levels (junior high, freshman, sophomore, etc.), then built a pivot table relating screen time to GPA and turned it into a time-series plot.\nFinding: screen time does not appear to predict a decline in GPA at any education level."
+  },
+  {
+    "objectID": "posts/data-visualization/index.html#does-phone-usage-affect-anxiety-scatter-plot",
+    "href": "posts/data-visualization/index.html#does-phone-usage-affect-anxiety-scatter-plot",
+    "title": "Teen Phone Addiction: Data Visualization Team Project",
+    "section": "2. Does phone usage affect anxiety? (Scatter plot)",
+    "text": "2. Does phone usage affect anxiety? (Scatter plot)\n\nAnxiety is a common issue among students, especially with the rise of mental-health awareness over the past five years, so I wanted to see whether more phone use is linked to higher self-reported anxiety. We copied each student’s average daily phone usage (hours) and anxiety level (1–10) to a new sheet, confirmed both were numeric, and created a scatter plot with phone usage, the independent variable, on the x-axis. We removed unnecessary gridlines and titles and chose marker styles and colors that made the pattern easier to read.\nFinding: the points are spread across the chart with no clear upward or downward trend, so there is no strong or consistent relationship between phone usage and anxiety in this sample."
+  },
+  {
+    "objectID": "posts/data-visualization/index.html#does-phone-addiction-cost-sleep-bar-chart",
+    "href": "posts/data-visualization/index.html#does-phone-addiction-cost-sleep-bar-chart",
+    "title": "Teen Phone Addiction: Data Visualization Team Project",
+    "section": "3. Does phone addiction cost sleep? (Bar chart)",
+    "text": "3. Does phone addiction cost sleep? (Bar chart)\n\nOur generation grew up with nearly limitless access to screens, which has been shown to affect brain development, and sleep is essential to a developing mind. We used a pivot table to group addiction scores into integer ranges (3–4, 4–5, etc.) and calculated the average hours of sleep for each group, then charted the result.\nFinding: higher phone-addiction levels are associated with fewer hours of sleep, a clear negative relationship."
+  },
+  {
+    "objectID": "posts/data-visualization/index.html#how-is-depression-distributed-histogram",
+    "href": "posts/data-visualization/index.html#how-is-depression-distributed-histogram",
+    "title": "Teen Phone Addiction: Data Visualization Team Project",
+    "section": "4. How is depression distributed? (Histogram)",
+    "text": "4. How is depression distributed? (Histogram)\n\nSince COVID, screen time and depression rates have both risen across our generation, so it seemed logical that they might be related. Having struggled with my own mental health, and having lost my best friend to it, this question matters deeply to me. Because depression level is a single measurement, a histogram was the natural choice. We copied the depression data (1–10 per student) to a new sheet, inserted a histogram, removed gridlines, borders, and titles, and set the bin width to 1 so each bar represents one of the ten possible answers. We added axis labels in PowerPoint: Number of Students Ages 13–19 and Self-Reported Depression Level.\nFinding: the distribution is roughly even across levels, suggesting little to no relationship between screen time and depression in this dataset."
+  },
+  {
+    "objectID": "resume.html",
+    "href": "resume.html",
+    "title": "Resume",
+    "section": "",
+    "text": "Download PDF\n\n\n\nYour browser can’t display the PDF here. Open the resume instead."
+  }
+]
